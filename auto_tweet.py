@@ -30,4 +30,4 @@ while True:
         print(f"에러 발생: {e}")
         break
 
-    time.sleep(7200)
+    time.sleep(2*60*60)
