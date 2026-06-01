@@ -21,7 +21,11 @@ client = tweepy.Client(
 with open("lines.txt", "r", encoding="utf-8") as f:
     lines = [line.strip() for line in f if line.strip()]
 
+unused_lines = lines.copy()
+
 while True:
+    if not unused_lines:
+        unused_lines = lines.copy()
     line = random.choice(lines) 
     try:
         response = client.create_tweet(text=line)
