@@ -7,7 +7,7 @@ from tweet_service import TweetService
 
 client = create_client()
 
-repository = QuoteRepository("lines.txt")
+repository = QuoteRepository("../data/lines.txt")
 tweet_service = TweetService(client)
 
 while True:
