@@ -1,18 +1,21 @@
 import time
+from pathlib import Path
+
 import tweepy
 
-from twitter_client import create_client
-from quote_repository import QuoteRepository
-from tweet_service import TweetService
+from infrastructure.twitter_client import create_client
+from repository.quote_repository import QuoteRepository
+from service.tweet_service import TweetService
 
 client = create_client()
 
-repository = QuoteRepository("../data/lines.txt")
+base_dir = Path(__file__).resolve().parent.parent
+repository = QuoteRepository(base_dir / "data" / "lines.txt")
 tweet_service = TweetService(client)
 
 while True:
     try:
-        line = repository.get_random_line()
+        line = repository.get_random_quote()
 
         tweet_service.publish(line)
 
