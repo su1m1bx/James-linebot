@@ -1,5 +1,5 @@
 import tweepy
-from config import (
+from config.config import (
   API_KEY,
   API_SECRET,
   ACCESS_TOKEN,
